@@ -6,7 +6,7 @@ A production-ready Flutter mobile application that connects **African Leadership
 
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 
 - [Overview](#overview)
 - [Features](#features)
@@ -25,7 +25,7 @@ A production-ready Flutter mobile application that connects **African Leadership
 
 ---
 
-## 🎯 Overview
+## Overview
 
 ALU Internship Connect addresses a critical gap in the ALU ecosystem where many students struggle to secure internships at established organizations while student entrepreneurs need support in software development, design, marketing, operations, research, and other domains. This platform bridges that gap by enabling verified startups to post opportunities and students to discover and apply for meaningful experiences.
 
@@ -39,38 +39,38 @@ ALU Internship Connect addresses a critical gap in the ALU ecosystem where many 
 
 ---
 
-## ✨ Features
+## Features
 
 ### For Students
 
-- 🔐 **Secure Authentication**: Email/password and Google sign-in with email verification
-- 👤 **Comprehensive Profiles**: Skills, experience, projects, CV, portfolio, LinkedIn, GitHub
-- 🔍 **Smart Discovery**: Browse, search, and filter internships by category, work mode, payment type, and skills
-- 🎯 **Personalized Recommendations**: Skill-based matching using Firestore queries
-- 📝 **Easy Applications**: One-tap apply with cover letter and status tracking
-- 📊 **Application Tracking**: Real-time status updates (Applied → Reviewed → Interview → Accepted/Rejected)
-- 💬 **Real-time Chat**: Direct messaging with startup founders
-- 🔔 **Notifications**: In-app notifications for application updates and messages
-- 📌 **Bookmarks**: Save interesting internships for later
+- **Secure Authentication**: Email/password and Google sign-in with email verification
+- **Comprehensive Profiles**: Skills, experience, projects, CV, portfolio, LinkedIn, GitHub
+- **Smart Discovery**: Browse, search, and filter internships by category, work mode, payment type, and skills
+- **Personalized Recommendations**: Skill-based matching using Firestore queries
+- **Easy Applications**: One-tap apply with cover letter and status tracking
+- **Application Tracking**: Real-time status updates (Applied → Reviewed → Interview → Accepted/Rejected)
+- **Real-time Chat**: Direct messaging with startup founders
+- **Notifications**: In-app notifications for application updates and messages
+- **Bookmarks**: Save interesting internships for later
 
 ### For Startup Founders
 
-- 🏢 **Startup Registration**: Register your startup with detailed information
-- ✅ **Verification Process**: Submit verification requests with ALU email and supporting documents
-- 📢 **Internship Management**: Post, edit, and delete internship opportunities
-- 👥 **Applicant Review**: Review applications, change status, and message students
-- 📈 **Analytics Dashboard**: Track applicant statistics and engagement metrics
-- 🔒 **Access Control**: Only approved startups can post internships
+- **Startup Registration**: Register your startup with detailed information
+- **Verification Process**: Submit verification requests with ALU email and supporting documents
+- **Internship Management**: Post, edit, and delete internship opportunities
+- **Applicant Review**: Review applications, change status, and message students
+- **Analytics Dashboard**: Track applicant statistics and engagement metrics
+- **Access Control**: Only approved startups can post internships
 
 ### For Admins
 
-- 🛡️ **Verification Management**: Review and approve/reject startup verification requests
-- ⚠️ **Content Moderation**: Suspend startups and remove fake organizations
-- 📊 **Platform Oversight**: Monitor platform activity and user engagement
+- **Verification Management**: Review and approve/reject startup verification requests
+- **Content Moderation**: Suspend startups and remove fake organizations
+- **Platform Oversight**: Monitor platform activity and user engagement
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 The application follows **Clean Architecture** principles with clear separation of concerns:
 
@@ -119,7 +119,7 @@ The application follows **Clean Architecture** principles with clear separation 
 
 ---
 
-## 🗄️ Database Schema
+## Database Schema
 
 The application uses **Cloud Firestore** with the following collections:
 
@@ -149,7 +149,7 @@ For detailed ER diagrams and field specifications, see [DATABASE.md](DATABASE.md
 
 ---
 
-## 🚀 Installation
+##  Installation
 
 ### Prerequisites
 
@@ -199,7 +199,7 @@ For detailed ER diagrams and field specifications, see [DATABASE.md](DATABASE.md
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
 ### Firebase Configuration
 
@@ -225,7 +225,7 @@ There is no self-signup for admins. To create the first admin:
 
 ---
 
-## 🏃 Running the App
+##  Running the App
 
 ### Development Mode
 
@@ -264,7 +264,7 @@ flutter run -d chrome
 
 ---
 
-## 🧪 Testing
+##  Testing
 
 ### Run Unit Tests
 
@@ -296,7 +296,7 @@ flutter test integration_test/
 
 ---
 
-## 📦 Deployment
+##  Deployment
 
 ### Firebase Deployment
 
@@ -326,7 +326,7 @@ firebase deploy --only firestore:rules,firestore:indexes,storage
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 lib/
@@ -376,7 +376,7 @@ lib/
 
 ---
 
-## 🔧 Technical Decisions
+##  Technical Decisions
 
 ### Why Riverpod?
 
@@ -410,7 +410,7 @@ lib/
 
 ---
 
-## 🚀 Future Enhancements
+##  Future Enhancements
 
 ### Planned Features
 
@@ -434,7 +434,7 @@ lib/
 
 ---
 
-## 🤝 Contributing
+##  Contributing
 
 Contributions are welcome! Please follow these guidelines:
 
@@ -453,13 +453,13 @@ Contributions are welcome! Please follow these guidelines:
 
 ---
 
-## 📄 License
+## License
 
 This project is created for educational purposes as part of the ALU Flutter Development course.
 
 ---
 
-## 📞 Support
+## Support
 
 For questions or issues, please contact:
 
@@ -470,7 +470,7 @@ For questions or issues, please contact:
 
 ---
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - African Leadership University for the opportunity to build this platform
 - Flutter team for the amazing framework
@@ -478,5 +478,3 @@ For questions or issues, please contact:
 - ALU students and entrepreneurs who inspired this solution
 
 ---
-
-**Built with ❤️ for the ALU Community**
