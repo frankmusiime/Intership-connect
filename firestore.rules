@@ -1,0 +1,105 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() { return request.auth != null; }
+    function isSelf(uid) { return isSignedIn() && request.auth.uid == uid; }
+    function userRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+    function hasRole(role) {
+      return isSignedIn() && 
+             exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+             userRole() == role;
+    }
+    function isAdmin() { return hasRole('admin'); }
+    function isFounder() { return hasRole('founder'); }
+    function isStudent() { return hasRole('student'); }
+
+    // Users
+    match /users/{uid} {
+      allow read: if isSignedIn();
+      allow create: if isSelf(uid);
+      allow update: if isSelf(uid) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Startups
+    match /startups/{startupId} {
+      allow read: if isSignedIn();
+      allow create: if isFounder() && request.resource.data.founderId == request.auth.uid;
+      allow update: if isAdmin() ||
+        (isFounder() && resource.data.founderId == request.auth.uid);
+      allow delete: if isAdmin();
+    }
+
+    // Verification requests
+    match /verification_requests/{reqId} {
+      allow read: if isAdmin() ||
+        (isSignedIn() && resource.data.founderId == request.auth.uid);
+      allow create: if isFounder();
+      allow update, delete: if isAdmin();
+    }
+
+    // Internships
+    match /internships/{id} {
+      allow read: if isSignedIn();
+      allow create: if isFounder() &&
+        request.resource.data.founderId == request.auth.uid;
+      allow update, delete: if isAdmin() ||
+        (isFounder() && resource.data.founderId == request.auth.uid);
+    }
+
+    // Applications
+    match /applications/{appId} {
+      allow read: if isSignedIn() && (
+        resource.data.studentId == request.auth.uid ||
+        resource.data.founderId == request.auth.uid ||
+        isAdmin()
+      );
+      allow create: if isStudent() &&
+        request.resource.data.studentId == request.auth.uid;
+      allow update: if isAdmin() ||
+        (isFounder() && resource.data.founderId == request.auth.uid) ||
+        (isStudent() && resource.data.studentId == request.auth.uid);
+      allow delete: if isAdmin();
+    }
+
+    // Chats
+    match /chats/{chatId} {
+      allow read, update: if isSignedIn() &&
+        request.auth.uid in resource.data.participants;
+      allow create: if isSignedIn() &&
+        request.auth.uid in request.resource.data.participants;
+
+      match /messages/{msgId} {
+        allow read: if isSignedIn() &&
+          request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
+        allow create: if isSignedIn() &&
+          request.resource.data.senderId == request.auth.uid;
+        allow update: if isSignedIn();
+      }
+    }
+
+    // Notifications
+    match /notifications/{nId} {
+      allow read, update, delete: if isSignedIn() &&
+        resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn();
+    }
+
+    // Bookmarks
+    match /bookmarks/{bId} {
+      allow read, write: if isSignedIn() &&
+        request.auth.uid == resource.data.userId;
+      allow create: if isSignedIn() &&
+        request.resource.data.userId == request.auth.uid;
+    }
+
+    // Analytics (admin only)
+    match /analytics/{doc=**} {
+      allow read: if isAdmin();
+      allow write: if isAdmin();
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "62501028948",
+    "project_id": "alu-internship-connect",
+    "storage_bucket": "alu-internship-connect.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:62501028948:android:23194f2d9b0d64a42499c1",
+        "android_client_info": {
+          "package_name": "andriod.connect.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB76Z0akAgx7rOE7276IkbB5bNQEoMpPzc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:62501028948:android:73d39f39c764fecf2499c1",
+        "android_client_info": {
+          "package_name": "com.example.alu_internship_connect"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB76Z0akAgx7rOE7276IkbB5bNQEoMpPzc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
